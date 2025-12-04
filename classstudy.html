@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ซื้อ/ขายสรุปเรียน - StudyFANA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .login-btn, .signup-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        
+        .login-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .login-btn:hover {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        .signup-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .signup-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        /* Choice Screen */
+        .choice-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .choice-card {
+            background: white;
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 250px;
+            border: 3px solid transparent;
+        }
+        
+        .choice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+        
+        .choice-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .choice-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .choice-desc {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Screen Visibility */
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        /* Buy Screen */
+        .filters {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-item label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+        
+        .filter-item select, .filter-item input {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.3s;
+            background-color: white;
+        }
+        
+        .filter-item select:focus, .filter-item input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn-search {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-reset {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-reset:hover {
+            background-color: #d0d0d0;
+        }
+        
+        .btn-back {
+            background-color: #95a5a6;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-back:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .subject-info {
+            margin-bottom: 1rem;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .info-value {
+            color: #666;
+        }
+        
+        .price-section {
+            background-color: #f5f5f5;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-align: center;
+        }
+        
+        .price-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-footer {
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-buy {
+            flex: 1;
+            padding: 0.8rem;
+            background-color: #4ecdc4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .btn-buy:hover {
+            background-color: #45b8af;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #999;
+            font-size: 1.1rem;
+        }
+        
+        /* Sell Form */
+        .sell-form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">📚 StudyFANA</div>
+            <a href="index.html">← กลับไปหน้าแรก</a>
+            <div class="auth-buttons">
+                <button class="login-btn">เข้าสู่ระบบ</button>
+                <button class="signup-btn">สมัครสมาชิก</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Choice Screen -->
+        <div id="choiceScreen" class="screen active">
+            <h1 class="page-title">คุณต้องการทำอะไร?</h1>
+            <div class="choice-container">
+                <div class="choice-card" onclick="goToBuy()">
+                    <div class="choice-icon">🛒</div>
+                    <div class="choice-title">ซื้อสรุปเรียน</div>
+                    <div class="choice-desc">ค้นหาและซื้อสรุปเนื้อหาเรียนจากนักเรียนคนอื่น</div>
+                </div>
+                <div class="choice-card" onclick="goToSell()">
+                    <div class="choice-icon">📤</div>
+                    <div class="choice-title">ขายสรุปเรียน</div>
+                    <div class="choice-desc">อัพโหลดสรุปเนื้อหาของคุณและรอผู้ซื้อ</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Buy Screen -->
+        <div id="buyScreen" class="screen">
+            <button class="btn btn-back" onclick="goBack()">← กลับไปเลือก</button>
+            <h1 class="page-title">🛒 ซื้อสรุปเรียน</h1>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="subject">วิชาเรียน:</label>
+                        <select id="subject">
+                            <option value="">-- เลือกวิชาเรียนทั้งหมด --</option>
+                            <option value="math">📐 คณิตศาสตร์</option>
+                            <option value="science">🧪 วิทยาศาสตร์</option>
+                            <option value="english">🌐 ภาษาอังกฤษ</option>
+                            <option value="thai">🇹🇭 ภาษาไทย</option>
+                            <option value="social">🏛️ สังคมศึกษา</option>
+                            <option value="history">📖 ประวัติศาสตร์</option>
+                            <option value="geography">🗺️ ภูมิศาสตร์</option>
+                            <option value="physics">⚛️ ฟิสิกส์</option>
+                            <option value="chemistry">🧬 เคมี</option>
+                            <option value="biology">🦠 ชีววิทยา</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="price-range">ช่วงราคา:</label>
+                        <select id="price-range">
+                            <option value="">-- ทั้งหมด --</option>
+                            <option value="0-100">0 - 100 บาท</option>
+                            <option value="100-300">100 - 300 บาท</option>
+                            <option value="300-500">300 - 500 บาท</option>
+                            <option value="500+">500 บาท ขึ้นไป</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label for="search">ค้นหา:</label>
+                        <input type="text" id="search" placeholder="ค้นหาสรุปเรียน...">
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-search" onclick="filterResults()">🔍 ค้นหา</button>
+                    <button class="btn btn-reset" onclick="resetFilters()">🔄 รีเซ็ต</button>
+                </div>
+            </div>
+            
+            <!-- Results -->
+            <div id="results" class="results-grid">
+                <!-- Results will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Sell Screen -->
+        <div id="sellScreen" class="screen">
+            <button class="btn btn-back" onclick="goBack()">← กลับไปเลือก</button>
+            <h1 class="page-title">📤 ขายสรุปเรียน</h1>
+            
+            <div class="sell-form-container">
+                <form onsubmit="submitSellForm(event)">
+                    <div class="form-group">
+                        <label for="sell-title">ชื่อเนื้อหา/ชื่อสรุป:</label>
+                        <input type="text" id="sell-title" placeholder="เช่น สรุปพีชคณิต ม.3" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sell-subject">วิชาเรียน:</label>
+                        <select id="sell-subject" required>
+                            <option value="">-- เลือกวิชาเรียน --</option>
+                            <option value="math">📐 คณิตศาสตร์</option>
+                            <option value="science">🧪 วิทยาศาสตร์</option>
+                            <option value="english">🌐 ภาษาอังกฤษ</option>
+                            <option value="thai">🇹🇭 ภาษาไทย</option>
+                            <option value="social">🏛️ สังคมศึกษา</option>
+                            <option value="history">📖 ประวัติศาสตร์</option>
+                            <option value="geography">🗺️ ภูมิศาสตร์</option>
+                            <option value="physics">⚛️ ฟิสิกส์</option>
+                            <option value="chemistry">🧬 เคมี</option>
+                            <option value="biology">🦠 ชีววิทยา</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sell-type">ประเภท:</label>
+                        <select id="sell-type" required>
+                            <option value="">-- เลือกประเภท --</option>
+                            <option value="summary">📄 สรุปเนื้อหา</option>
+                            <option value="flashcard">🎴 แฟลชการ์ด</option>
+                            <option value="notes">📝 บันทึกเรียน</option>
+                            <option value="both">📦 แบบรวม (สรุป + แฟลชการ์ด)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sell-description">คำอธิบายรายละเอียด:</label>
+                        <textarea id="sell-description" placeholder="อธิบายเกี่ยวกับเนื้อหาของคุณ..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sell-price">ราคา (บาท):</label>
+                        <input type="number" id="sell-price" placeholder="เช่น 150" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sell-email">อีเมลติดต่อ:</label>
+                        <input type="email" id="sell-email" placeholder="อีเมลของคุณ" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit">📤 อัพโหลดสรุปเรียน</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 StudyFANA - ระบบซื้อขายสรุปเรียนและแฟลชการ์ด</p>
+        <p>สร้างสรรค์เพื่อนักเรียนวิทยาศาสตร์จุฬาภร | <a href="#">นโยบายความเป็นส่วนตัว</a> | <a href="#">เงื่อนไขการใช้งาน</a></p>
+    </footer>
+
+    <script>
+        // Sample Data for Buy Screen
+        const studyData = [
+            {
+                id: 1,
+                subject: 'math',
+                title: 'สรุปพีชคณิต ม.3',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'น.ส. วิภาวดี',
+                rating: 4.8,
+                reviews: 24
+            },
+            {
+                id: 2,
+                subject: 'math',
+                title: 'สรุปเรขาคณิต ม.2',
+                type: 'buy',
+                price: 'xxx บาท',
+                seller: 'นายสมชาย',
+                rating: 4.6,
+                reviews: 18
+            },
+            {
+                id: 3,
+                subject: 'science',
+                title: 'สรุปฟิสิกส์ บท 1-5',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'น.ส. สุชญา',
+                rating: 4.9,
+                reviews: 32
+            },
+            {
+                id: 4,
+                subject: 'science',
+                title: 'สรุปเคมี ม.4',
+                type: 'buy',
+                price: 'xxx บาท',
+                seller: 'นายวิชัย',
+                rating: 4.5,
+                reviews: 15
+            },
+            {
+                id: 5,
+                subject: 'english',
+                title: 'สรุปคำศัพท์ English 101',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'น.ส. จิราพร',
+                rating: 4.7,
+                reviews: 22
+            },
+            {
+                id: 6,
+                subject: 'english',
+                title: 'สรุปไวยากรณ์ Grammar',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'นายพัฒน์',
+                rating: x.x,
+                reviews: xx
+            },
+            {
+                id: 7,
+                subject: 'thai',
+                title: 'สรุปการอ่าน วรรณกรรมไทย',
+                type: 'buy',
+                price: 'xxx บาท',
+                seller: 'น.ส. ดารา',
+                rating: x.x,
+                reviews: 19
+            },
+            {
+                id: 8,
+                subject: 'thai',
+                title: 'สรุปการเขียน ภาษาไทย ม.5',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'นายธีรชาติ',
+                rating: 4.4,
+                reviews: 12
+            },
+            {
+                id: 9,
+                subject: 'social',
+                title: 'สรุปประวัติศาสตร์ไทย',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'น.ส. บัญชร',
+                rating: 4.7,
+                reviews: 25
+            },
+            {
+                id: 10,
+                subject: 'geography',
+                title: 'สรุปภูมิศาสตร์เอเชีย',
+                type: 'buy',
+                price: 'xxx บาท',
+                seller: 'นายสำเร็จ',
+                rating: 4.5,
+                reviews: 16
+            },
+            {
+                id: 11,
+                subject: 'physics',
+                title: 'สรุปอุณหพลศาสตร์ ม.5',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'น.ส. รัตนา',
+                rating: 4.8,
+                reviews: 30
+            },
+            {
+                id: 12,
+                subject: 'biology',
+                title: 'สรุปพันธุศาสตร์ มนุษย์',
+                type: 'sell',
+                price: 'xxx บาท',
+                seller: 'นายอนุชา',
+                rating: 4.6,
+                reviews: 20
+            }
+        ];
+
+        const subjectIcons = {
+            'math': '📐',
+            'science': '🧪',
+            'english': '🌐',
+            'thai': '🇹🇭',
+            'social': '🏛️',
+            'history': '📖',
+            'geography': '🗺️',
+            'physics': '⚛️',
+            'chemistry': '🧬',
+            'biology': '🦠'
+        };
+
+        const subjectNames = {
+            'math': 'คณิตศาสตร์',
+            'science': 'วิทยาศาสตร์',
+            'english': 'ภาษาอังกฤษ',
+            'thai': 'ภาษาไทย',
+            'social': 'สังคมศึกษา',
+            'history': 'ประวัติศาสตร์',
+            'geography': 'ภูมิศาสตร์',
+            'physics': 'ฟิสิกส์',
+            'chemistry': 'เคมี',
+            'biology': 'ชีววิทยา'
+        };
+
+        // Screen Navigation
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToBuy() {
+            showScreen('buyScreen');
+            loadAllResults();
+        }
+
+        function goToSell() {
+            showScreen('sellScreen');
+        }
+
+        function goBack() {
+            showScreen('choiceScreen');
+        }
+
+        // Buy Screen Functions
+        function renderCard(item) {
+            return `
+                <div class="card">
+                    <div class="card-header">
+                        <h3>${item.title}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="subject-info">
+                            <div class="info-row">
+                                <span class="info-label">วิชาเรียน:</span>
+                                <span class="info-value">${subjectIcons[item.subject]} ${subjectNames[item.subject]}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">ผู้ขาย/สมาชิก:</span>
+                                <span class="info-value">${item.seller}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">คะแนน:</span>
+                                <span class="info-value">⭐ ${item.rating} (${item.reviews} รีวิว)</span>
+                            </div>
+                        </div>
+                        <div class="price-section">
+                            <div class="price-label">ราคา</div>
+                            <div class="price">${item.price}</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-buy" onclick="handleBuy(${item.id})">🛒 ซื้อ</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterResults() {
+            const subject = document.getElementById('subject').value;
+            const priceRange = document.getElementById('price-range').value;
+            const search = document.getElementById('search').value.toLowerCase();
+
+            let filtered = studyData.filter(item => {
+                let match = true;
+                
+                if (subject && item.subject !== subject) match = false;
+                if (search && !item.title.toLowerCase().includes(search) && !item.seller.toLowerCase().includes(search)) match = false;
+                
+                return match;
+            });
+
+            const resultsContainer = document.getElementById('results');
+            
+            if (filtered.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-results">ไม่พบผลลัพธ์ที่ตรงกับเงื่อนไขของคุณ</div>';
+                return;
+            }
+
+            resultsContainer.innerHTML = filtered.map(item => renderCard(item)).join('');
+        }
+
+        function resetFilters() {
+            document.getElementById('subject').value = '';
+            document.getElementById('price-range').value = '';
+            document.getElementById('search').value = '';
+            loadAllResults();
+        }
+
+        function loadAllResults() {
+            const resultsContainer = document.getElementById('results');
+            resultsContainer.innerHTML = studyData.map(item => renderCard(item)).join('');
+        }
+
+        function handleBuy(id) {
+            const item = studyData.find(d => d.id === id);
+            alert(`คุณได้เลือกซื้อ: ${item.title}\nราคา: ${item.price}\nผู้ขาย: ${item.seller}`);
+        }
+
+        // Sell Form Submit
+        function submitSellForm(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('sell-title').value;
+            const subject = document.getElementById('sell-subject').value;
+            const type = document.getElementById('sell-type').value;
+            const description = document.getElementById('sell-description').value;
+            const price = document.getElementById('sell-price').value;
+            const email = document.getElementById('sell-email').value;
+            
+            alert(`อัพโหลดสรุปเรียนสำเร็จ!\n\nชื่อเนื้อหา: ${title}\nวิชา: ${subjectNames[subject]}\nประเภท: ${type}\nราคา: ${price} บาท\nอีเมล: ${email}\n\nรอการยืนยันจากแอดมิน`);
+            
+            // Reset form
+            document.querySelector('form').reset();
+            
+            // Go back to choice screen
+            goBack();
+        }
+    </script>
+</body>
+</html>

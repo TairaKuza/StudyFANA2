@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปเรียน - ซื้อขายสรุปเนื้อหาและแฟลชการ์ด</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.8;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .login-btn, .signup-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+        
+        .login-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .login-btn:hover {
+            background-color: white;
+            color: #667eea;
+        }
+        
+        .signup-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .signup-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+        
+        .form-group input::placeholder {
+            color: #999;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .toggle-form {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-form a {
+            color: #667eea;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #4ecdc4;
+            margin-left: 1rem;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #45b8af;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: 3rem 0;
+        }
+        
+        .section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+            text-align: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .category-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-section h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        .flashcard-container {
+            perspective: 1000px;
+            margin: 1rem 0;
+        }
+        
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .flashcard:hover {
+            transform: scale(1.02);
+        }
+        
+        .featured {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            padding: 3rem;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .featured h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            padding: 2rem 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-box h4 {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <d class="logo">📚 StudyFANA</d
+            <ul>
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="classstudy.html">วิชาเรียน</a></li>
+                <li><a href="flashcard.html">แฟลชการ์ด</a></li>
+                <li><a href="#about">เกี่ยวกับ</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            />
+            <div class="auth-buttons">
+                <button class="login-btn" onclick="openLoginModal()">เข้าสู่ระบบ</button>
+                <button class="signup-btn" onclick="openSignupModal()">สมัครสมาชิก</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>เข้าสู่ระบบ</h2>
+            <form>
+                <div class="form-group">
+                    <label for="login-email">อีเมล:</label>
+                    <input type="email" id="login-email" placeholder="กรอกอีเมลของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">รหัสผ่าน:</label>
+                    <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" required>
+                </div>
+                <button type="submit" class="submit-btn">เข้าสู่ระบบ</button>
+                <div class="toggle-form">
+                    ยังไม่มีบัญชี? <a onclick="toggleModal()">สมัครสมาชิก</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSignupModal()">&times;</span>
+            <h2>สมัครสมาชิก</h2>
+            <form>
+                <div class="form-group">
+                    <label for="signup-name">ชื่อ-สกุล:</label>
+                    <input type="text" id="signup-name" placeholder="กรอกชื่อของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">อีเมล:</label>
+                    <input type="email" id="signup-email" placeholder="กรอกอีเมลของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">รหัสผ่าน:</label>
+                    <input type="password" id="signup-password" placeholder="กรอกรหัสผ่าน" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">ยืนยันรหัสผ่าน:</label>
+                    <input type="password" id="signup-confirm" placeholder="ยืนยันรหัสผ่าน" required>
+                </div>
+                <button type="submit" class="submit-btn">สมัครสมาชิก</button>
+                <div class="toggle-form">
+                    มีบัญชีแล้ว? <a onclick="toggleModal()">เข้าสู่ระบบ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>สรุปเรียนอย่างชาญฉลาดแบบฟาน่า</h1>
+        <p>ระบบซื้อขายสรุปเนื้อหาเรียนและแฟลชการ์ดของนักเรียนวิทยาศาสตร์จุฬาภร</p>
+        <a href="classstudy.html?mode=buy" class="btn">ซื้อสรุปเรียน</a>
+        <a href="classstudy.html?mode=sell" class="btn btn-secondary">ขายสรุปเรียน</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2>ฟีเจอร์หลัก</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>สรุปเนื้อหา</h3>
+                    <p>สรุปเนื้อหาเรียนจากนักเรียนที่มีประสบการณ์ เรียบเรียงอย่างเป็นระบบ</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎴</div>
+                    <h3>แฟลชการ์ด</h3>
+                    <p>ท้องจำสำคัญได้ง่าย ด้วยแฟลชการ์ดที่ออกแบบมาอย่างดี</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>ราคาย่อมเยา</h3>
+                    <p>ซื้อขายสรุปเรียนด้วยราคาที่สมเหมาะและเป็นธรรม</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="section" id="subjects">
+        <div class="container">
+            <h2>วิชาเรียนยอดนิยม</h2>
+            <div class="cards-grid">
+                <div class="category-section">
+                    <h3>📐 คณิตศาสตร์</h3>
+                    <p>พีชคณิต เรขาคณิต แคลคูลัส สถิติ</p>
+                    <p style="margin-top: 1rem; color: #667eea; font-weight: bold;">สรุปเรียน: xx ชุด</p>
+                </div>
+                <div class="category-section">
+                    <h3>🧪 วิทยาศาสตร์</h3>
+                    <p>ฟิสิกส์ เคมี ชีววิทยา </p>
+                    <p style="margin-top: 1rem; color: #667eea; font-weight: bold;">สรุปเรียน: xx ชุด</p>
+                </div>
+                <div class="category-section">
+                    <h3>📚 ภาษา</h3>
+                    <p>ไทย อังกฤษ จีน ญี่ปุ่น</p>
+                    <p style="margin-top: 1rem; color: #667eea; font-weight: bold;">สรุปเรียน: xx ชุด</p>
+                </div>
+                <div class="category-section">
+                    <h3>🏛️ สังคมศึกษา</h3>
+                    <p>ประวัติศาสตร์ ภูมิศาสตร์ เศรษฐศาสตร์</p>
+                    <p style="margin-top: 1rem; color: #667eea; font-weight: bold;">สรุปเรียน: xx ชุด</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section class="section" id="flashcards">
+        <div class="container">
+            <h2>แฟลชการ์ดตัวอย่าง</h2>
+            <div class="featured">
+                <h3>💡 วิธีใช้แฟลชการ์ด</h3>
+                <p>ระบบของเราช่วยให้คุณท้องจำสำคัญได้ง่ายขึ้น ด้วยการทำซ้ำและการสอบถาม</p>
+            </div>
+            
+            <h3 style="text-align: center; margin-bottom: 1.5rem;">ตัวอย่างแฟลชการ์ด</h3>
+            <div class="cards-grid">
+                <div class="flashcard-container">
+                    <div class="flashcard">
+                        <div>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">คณิตศาสตร์</p>
+                            <p style="font-size: 1.5rem; margin-top: 1rem;"><strong>สูตรพื้นที่สี่เหลี่ยมจัตุรัส</strong></p>
+                            <p style="margin-top: 1rem;">A = a²</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">วิทยาศาสตร์</p>
+                            <p style="font-size: 1.5rem; margin-top: 1rem;"><strong>โลหะหนึ่งหน่วย</strong></p>
+                            <p style="margin-top: 1rem;">H = 1 (ไฮโดรเจน)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">ภาษาอังกฤษ</p>
+                            <p style="font-size: 1.5rem; margin-top: 1rem;"><strong>Present Simple</strong></p>
+                            <p style="margin-top: 1rem;">He/She/It + verb + s</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="section" id="stats">
+        <div class="container">
+            <h2>สถิติของเรา</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <h4>xxx+</h4>
+                    <p>สรุปเรียน</p>
+                </div>
+                <div class="stat-box">
+                    <h4>xxx+</h4>
+                    <p>นักเรียนผู้ใช้</p>
+                </div>
+                <div class="stat-box">
+                    <h4>xxx+</h4>
+                    <p>โรงเรียน</p>
+                </div>
+                <div class="stat-box">
+                    <h4>x.x★(ตามคะแนนรีวิว)</h4>
+                    <p>คะแนนเฉลี่ย</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2>เกี่ยวกับเรา</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>🎯 วิสัยทัศน์</h3>
+                    <p>สร้างแพลตฟอร์มการเรียนรู้ที่เชื่อมโยงนักเรียนทั่วประเทศไทย</p>
+                </div>
+                <div class="card">
+                    <h3>✨ พันธกิจ</h3>
+                    <p>ทำให้การเรียนเป็นเรื่องง่าย ราคาย่อมเยา และเข้าถึงง่าย</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 ค่านิยม</h3>
+                    <p>ความซื่อสัตย์ ความเป็นธรรม และการช่วยเหลือกัน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2>ติดต่อเรา</h2>
+            <div class="cards-grid">
+                <div class="category-section">
+                    <h3>📞 โทรศัพท์</h3>
+                    <p>+66 61-394-0398</p>
+                </div>
+                <div class="category-section">
+                    <h3>📧 อีเมล</h3>
+                    <p>06372@pcshstrg.ac.th</p>
+                </div>
+                <div class="category-section">
+                    <h3>📍 ที่อยู่</h3>
+                    <p>ตรัง-กระบี่ ประเทศไทย</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 StudyFANA - ระบบซื้อขายสรุปเรียนและแฟลชการ์ด</p>
+        <p>สร้างสรรค์เพื่อนักเรียนวิทยาศาสตร์จุฬาภร | <a href="#">นโยบายความเป็นส่วนตัว</a> | <a href="#">เงื่อนไขการใช้งาน</a></p>
+    </footer>
+
+    <script>
+        // Login Modal Functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('show');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+        }
+        
+        // Signup Modal Functions
+        function openSignupModal() {
+            document.getElementById('signupModal').classList.add('show');
+        }
+        
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.remove('show');
+        }
+        
+        // Toggle between login and signup
+        function toggleModal() {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            
+            if (loginModal.classList.contains('show')) {
+                closeLoginModal();
+                openSignupModal();
+            } else {
+                closeSignupModal();
+                openLoginModal();
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const signupModal = document.getElementById('signupModal');
+            
+            if (event.target === loginModal) {
+                closeLoginModal();
+            }
+            if (event.target === signupModal) {
+                closeSignupModal();
+            }
+        }
+    </script>
+</body>
+</html>
